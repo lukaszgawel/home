@@ -1,96 +1,98 @@
-# Strona startowa
+# Start page
 
-Prosta strona startowa przeglądarki: szybkie linki, zegar, wyszukiwarka, kalendarz z długością dnia i pogoda. Czysty HTML, CSS i JavaScript, bez zależności i budowania.
+A simple browser start page: quick links, a clock, a search box, a calendar with day length, and weather. Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
-## Uruchomienie lokalne
+## Running locally
 
-Potrzebny jest Node.js 22 lub nowszy. W folderze projektu:
+You need Node.js 22 or later. In the project folder:
 
 ```
 npm start
 ```
 
-Następnie otwórz <http://localhost:8000>. Inny port: `npm start -- 8080`. Ustawienia z panelu są przypisane do adresu razem z portem. Otwarcie `index.html` prosto z dysku nie zadziała, bo przeglądarki blokują wtedy moduły JavaScript.
+Then open <http://localhost:8000>. To use another port: `npm start -- 8080`. Settings made in the panel are tied to the address, including the port. Opening `index.html` straight from disk will not work, because browsers block JavaScript modules in that case.
 
-Testy:
+Tests:
 
 ```
 npm test
 ```
 
-## Konfiguracja
+## Configuration
 
-Ustawienia mają dwie warstwy:
+Settings have two layers:
 
-1. `config.json`: wartości domyślne dla wszystkich urządzeń.
-2. Panel ustawień (⚙): zmiany zapisywane tylko w danej przeglądarce.
+1. `config.json`: defaults for all devices.
+2. The settings panel (⚙): changes saved only in the current browser.
 
-Sekcja zmieniona w panelu, np. `links`, zastępuje w całości tę samą sekcję z `config.json`. Późniejsze zmiany tej sekcji w pliku będą widoczne dopiero po użyciu „Przywróć domyślne”, które usuwa wszystkie ustawienia z przeglądarki.
+The page's interface is in Polish, so button names below are given in Polish with a translation.
 
-> **Prywatność:** strona na GitHub Pages jest zwykle publiczna, a `config.json` może przeczytać każdy. Linki firmowe i prywatne dodawaj w panelu ustawień. Nigdzie nie wpisuj haseł ani tokenów.
+A section changed in the panel, such as `links`, replaces the whole matching section from `config.json`. Later changes to that section in the file only become visible after you use „Przywróć domyślne” (Restore defaults), which removes all settings from the browser.
 
-### Pola `config.json`
+> **Privacy:** a GitHub Pages site is usually public, and anyone can read `config.json`. Add work and private links in the settings panel. Never enter passwords or tokens anywhere.
 
-| Pole | Opis |
+### `config.json` fields
+
+| Field | Description |
 |---|---|
-| `general.title` | Tytuł karty przeglądarki |
-| `general.locale` | Język i format dat, np. `pl-PL` |
-| `general.theme` | `auto`, `light` lub `dark` |
-| `general.accentColor` | Kolor akcentu w formacie `#rrggbb` |
-| `location.name` | Nazwa miejsca pokazywana w szczegółach dnia |
-| `location.latitude`, `location.longitude` | Współrzędne do obliczania długości dnia |
-| `location.timeZone` | Strefa godzin wschodu i zachodu, np. `Europe/Warsaw` |
-| `clock.enabled`, `clock.showSeconds` | Zegar i sekundy: `true` lub `false` |
-| `search.enabled` | Wyszukiwarka: `true` lub `false` |
-| `search.openInNewTab` | Otwieranie wyników w nowej karcie: `true` lub `false` |
-| `search.url` | Adres wyszukiwania zawierający `{query}` |
-| `calendar.enabled` | Kalendarz: `true` lub `false` |
-| `calendar.monthsAhead` | Liczba miesięcy po bieżącym, od 0 do 11 |
-| `calendar.weekStartsOn` | Pierwszy dzień tygodnia: 0 to niedziela, 1 to poniedziałek |
-| `calendar.showDayLength` | Długość dnia pod datami: `true` lub `false` |
-| `calendar.showWeekNumbers` | Numery tygodni (ISO 8601): `true` lub `false` |
-| `calendar.showHolidays` | Polskie święta: `true` lub `false` |
-| `weather.enabled` | Pogoda: `true` lub `false` |
-| `weather.forecastDays` | Liczba dni prognozy, od 1 do 7 |
-| `links.openInNewTab` | Otwieranie linków w nowej karcie |
-| `links.items` | Lista linków w kolejności wyświetlania, przykład poniżej |
+| `general.title` | Browser tab title |
+| `general.locale` | Date language and format, e.g. `pl-PL` |
+| `general.theme` | `auto`, `light` or `dark` |
+| `general.accentColor` | Accent color in `#rrggbb` format |
+| `location.name` | Place name shown in the day details |
+| `location.latitude`, `location.longitude` | Coordinates used to calculate day length |
+| `location.timeZone` | Time zone for sunrise and sunset times, e.g. `Europe/Warsaw` |
+| `clock.enabled`, `clock.showSeconds` | Clock and seconds: `true` or `false` |
+| `search.enabled` | Search box: `true` or `false` |
+| `search.openInNewTab` | Open results in a new tab: `true` or `false` |
+| `search.url` | Search address containing `{query}` |
+| `calendar.enabled` | Calendar: `true` or `false` |
+| `calendar.monthsAhead` | Number of months after the current one, from 0 to 11 |
+| `calendar.weekStartsOn` | First day of the week: 0 is Sunday, 1 is Monday |
+| `calendar.showDayLength` | Day length below the dates: `true` or `false` |
+| `calendar.showWeekNumbers` | Week numbers (ISO 8601): `true` or `false` |
+| `calendar.showHolidays` | Polish public holidays: `true` or `false` |
+| `weather.enabled` | Weather: `true` or `false` |
+| `weather.forecastDays` | Number of forecast days, from 1 to 7 |
+| `links.openInNewTab` | Open links in a new tab |
+| `links.items` | List of links in display order, see the example below |
 
 ```json
 "items": [
   { "name": "GitHub", "url": "https://github.com", "icon": "🐙" },
-  { "name": "Przykład", "url": "https://example.com" }
+  { "name": "Example", "url": "https://example.com" }
 ]
 ```
 
-Dozwolone są tylko adresy `http` i `https`. Ikona jest opcjonalna: może to być emoji albo ścieżka do pliku w repozytorium, np. `icons/github.svg`. Bez niej widać pierwszą literę nazwy.
+Only `http` and `https` addresses are allowed. The icon is optional: it can be an emoji or a path to a file in the repository, e.g. `icons/github.svg`. Without one, the first letter of the name is shown.
 
-Sekcja z błędem jest pomijana w całości, a strona pokazuje, które pole poprawić.
+A section containing an error is skipped entirely, and the page shows which field to fix.
 
-### Przenoszenie na inne urządzenie
+### Moving to another device
 
-W panelu wybierz „Eksportuj”, a na drugim urządzeniu „Importuj” i „Zapisz”. Zachowaj eksport jako kopię zapasową, bo wyczyszczenie danych przeglądarki usuwa ustawienia. Ustawienia z `localhost` i z opublikowanej strony są osobne.
+In the panel, choose „Eksportuj” (Export), then on the other device „Importuj” (Import) and „Zapisz” (Save). Keep the export as a backup, because clearing browser data deletes the settings. Settings from `localhost` and from the published page are separate.
 
-Plik eksportu ma format `config.json`, ale zawiera wszystkie linki, także prywatne.
+The export file uses the `config.json` format, but it contains all links, including private ones.
 
-## Pogoda
+## Weather
 
-Prognoza pochodzi z [Open-Meteo](https://open-meteo.com/). Przeglądarka wysyła tam współrzędne z ustawień, najwyżej raz na 30 minut. Wyłączony widżet nie wysyła niczego.
+The forecast comes from [Open-Meteo](https://open-meteo.com/). The browser sends it the coordinates from the settings, at most once every 30 minutes. When the widget is disabled, it sends nothing.
 
-## Publikacja na GitHub Pages
+## Publishing on GitHub Pages
 
-1. Utwórz repozytorium na GitHubie i wyślij do niego gałąź `main`.
-2. Otwórz **Settings → Pages**.
-3. W **Source** wybierz **Deploy from a branch**, a potem gałąź `main` i folder `/ (root)`.
-4. Po chwili strona będzie dostępna pod `https://<użytkownik>.github.io/<repozytorium>/`.
+1. Create a repository on GitHub and push the `main` branch to it.
+2. Open **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder.
+4. After a moment the page will be available at `https://<user>.github.io/<repository>/`.
 
-W darmowym planie GitHuba Pages wymaga publicznego repozytorium.
+On GitHub's free plan, Pages requires a public repository.
 
-## Ustawienie jako strony startowej
+## Setting it as your start page
 
-W ustawieniach przeglądarki znajdź sekcję dotyczącą uruchamiania i strony głównej, a potem wklej adres strony:
+In your browser settings, find the section about startup and the home page, then paste the page address:
 
-- **Chrome:** „Po uruchomieniu” → otwórz konkretną stronę; adres przycisku strony głównej jest w sekcji „Wygląd”.
-- **Edge:** „Start, strona główna i nowe karty”.
-- **Firefox:** „Strona startowa” → własny adres.
+- **Chrome:** "On startup" → open a specific page; the home button address is under "Appearance".
+- **Edge:** "Start, home, and new tabs".
+- **Firefox:** "Home" → custom URL.
 
-Nazwy mogą się różnić zależnie od wersji. Na nowej karcie własna strona wymaga rozszerzenia.
+Names may differ between versions. Using your own page for new tabs requires an extension.
