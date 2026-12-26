@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "general": { "title": "Start", "locale": "pl-PL", "theme": "auto", "accentColor": "#3b82f6" },
+  "location": { "name": "Wrocław", "latitude": 51.11, "longitude": 17.03, "timeZone": "Europe/Warsaw" },
+  "clock": { "enabled": true, "showSeconds": false },
+  "search": { "enabled": true, "openInNewTab": true, "url": "https://www.google.com/search?q={query}" },
+  "calendar": { "enabled": true, "monthsAhead": 1, "weekStartsOn": 1, "showDayLength": true, "showWeekNumbers": true, "showHolidays": true },
+  "weather": { "enabled": true, "forecastDays": 3 },
+  "links": {
+    "openInNewTab": true,
+    "items": [
+      { "name": "Poczta", "url": "https://poczta.onet.pl/", "icon": "✉️" },
+      { "name": "Youtube", "url": "https://www.youtube.com/", "icon": "▶️" },
+      { "name": "Stooq", "url": "https://stooq.pl", "icon": "📈" },
+      { "name": "Meteo", "url": "https://app.meteo.pl/meteogram/51.17,17.16", "icon": "🌦️" }
+    ]
+  }
+}
