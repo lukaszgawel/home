@@ -1,6 +1,8 @@
 :root {
   color-scheme: light dark;
-  --accent: #3b82f6;
+  --accent: #facc15;
+  /* Jasny akcent na jasnym tle byłby niewidoczny, więc obramowania go przyciemniają */
+  --accent-line: light-dark(color-mix(in srgb, var(--accent) 60%, black), var(--accent));
   --bg: light-dark(#f1f3f6, #131519);
   --surface: light-dark(#ffffff, #1c1f25);
   --panel: color-mix(in srgb, var(--surface) 75%, transparent);
@@ -8,7 +10,7 @@
   --border: light-dark(#d5d9e0, #343943);
   --text: light-dark(#1b1e24, #e7e9ed);
   --muted: light-dark(#5b6270, #9aa1ae);
-  --weekend: light-dark(#b42318, #ff9d94);
+  --weekend: light-dark(#c4161c, #ff8f87);
   --danger: light-dark(#b42318, #ff8a80);
   --sun: light-dark(#b45309, #fbbf24);
   --shadow: 0 1px 2px light-dark(rgb(20 30 50 / .08), transparent);
@@ -19,19 +21,23 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+/* Pełna wysokość okna, żeby podpis był na dole także przy krótkiej treści */
+html { min-height: 100%; }
+
 body {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem;
-  /* Podpis jest osobną warstwą, bo boki obrazka bywają przycinane */
+  padding: 1.5rem 1.25rem 3.5rem; /* na dole miejsce na podpis */
+  /* Podpis jest osobną warstwą, bo boki obrazka bywają przycinane.
+     Przewija się z treścią, żeby na nią nie nachodził. */
   background:
-    url("../images/copyright.svg") right .75rem bottom .5rem no-repeat fixed,
+    url("../images/copyright.svg") right .75rem bottom .5rem no-repeat,
     var(--bg) url("../images/background.png") center / cover no-repeat fixed;
   color: var(--text);
   font: 1rem/1.5 system-ui, sans-serif;
 }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
 
 header { display: grid; gap: 2.25rem; margin-bottom: 2.5rem; }
 main { display: grid; gap: 3.25rem; }
@@ -49,7 +55,7 @@ main > section { min-width: 0; }
   cursor: pointer;
 }
 .button:hover { background: var(--hover); }
-.button.primary { border-color: var(--accent); font-weight: 600; }
+.button.primary { border-color: var(--accent-line); font-weight: 600; }
 
 /* Na półprzezroczystych panelach tekst pomocniczy musi być mocniejszy */
 .top-bar, .day-details, .search-form, .link, .month-card {
@@ -78,12 +84,13 @@ main > section { min-width: 0; }
 
 .clock-time {
   display: block;
-  font-size: 3rem;
-  font-weight: 300;
-  line-height: 1.1;
+  font-size: clamp(3.5rem, 12vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
 }
-.clock-date { color: var(--muted); }
+.clock-date { display: block; margin-top: .25rem; color: var(--muted); font-size: 1.125rem; }
 
 /* Pogoda: skrót w nagłówku, reszta po najechaniu lub kliknięciu */
 #weather { position: relative; }
@@ -151,7 +158,7 @@ main > section { min-width: 0; }
   background: var(--panel);
   box-shadow: var(--shadow);
 }
-.search-form:focus-within { border-color: var(--accent); }
+.search-form:focus-within { border-color: var(--accent-line); }
 .search-form input {
   flex: 1;
   min-width: 0;
@@ -186,12 +193,13 @@ main > section { min-width: 0; }
 }
 .link {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: .625rem;
+  gap: .5rem;
+  width: 7rem;
   height: 100%;
-  max-width: 16rem;
-  padding: .625rem .875rem .625rem .75rem;
-  border-radius: .75rem;
+  padding: 1rem .5rem .75rem;
+  border-radius: 1rem;
   background: var(--panel);
   box-shadow: var(--shadow);
   color: inherit;
@@ -202,19 +210,19 @@ main > section { min-width: 0; }
   display: grid;
   flex: none;
   place-items: center;
-  min-width: 1.75rem;
-  height: 1.75rem;
-  font-size: 1.25rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  font-size: 2rem;
   line-height: 1;
 }
 .link-icon-letter {
-  border-radius: .5rem;
+  border-radius: .75rem;
   background: var(--hover);
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 600;
 }
-.link-icon img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
-.link-name { min-width: 0; overflow-wrap: anywhere; }
+.link-icon img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+.link-name { max-width: 100%; overflow-wrap: anywhere; line-height: 1.25; text-align: center; }
 .empty { margin: 0; color: var(--muted); text-align: center; }
 
 /* Kalendarz */
@@ -282,8 +290,8 @@ main > section { min-width: 0; }
 .day-length { color: var(--muted); font-size: .6875rem; }
 .day.weekend .day-number, .day.holiday .day-number, .holiday-name { color: var(--weekend); }
 .day:hover { background: var(--hover); }
-.day[aria-pressed="true"] { border-color: var(--accent); }
-.day[aria-current="date"] { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.day[aria-pressed="true"] { border-color: var(--accent-line); }
+.day[aria-current="date"] { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 .day[aria-current="date"] .day-number { font-weight: 700; }
 .day[aria-current="date"] .day-length { color: inherit; }
 @media (max-width: 40rem) {
@@ -291,6 +299,8 @@ main > section { min-width: 0; }
   main { gap: 2.5rem; }
   .month-card { padding: .75rem .5rem; }
   .month caption { padding-left: .5rem; }
+  .link-list { gap: .5rem; }
+  .link { width: 6.25rem; }
   .day-place, .holiday-name { margin-left: 0; }
 }
 

@@ -5,7 +5,7 @@
 export const STORAGE_KEY = 'homepage.config';
 
 export const DEFAULTS = {
-  general: { title: 'Siemano!', locale: 'pl-PL', theme: 'auto', accentColor: '#3b82f6' },
+  general: { title: 'Siemano!', locale: 'pl-PL', theme: 'auto', accentColor: '#facc15' },
   location: { name: 'Wrocław', latitude: 51.11, longitude: 17.03, timeZone: 'Europe/Warsaw' },
   clock: { enabled: true, showSeconds: false },
   search: { enabled: true, openInNewTab: true, url: 'https://www.google.com/search?q={query}' },
