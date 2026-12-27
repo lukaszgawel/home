@@ -220,7 +220,7 @@ export function setupSettings(openButton, dialog, { config, base }) {
     down.dataset.key = `${index}.down`;
     row.append(
       createLinkInput(link, 'icon', '🙂', 'Ikona: emoji lub plik z repozytorium',
-        (value) => value === undefined || isIcon(value), 'Podaj emoji lub ścieżkę, np. icons/jira.svg'),
+        (value) => value === undefined || isIcon(value), 'Podaj emoji lub ścieżkę, np. images/jira.svg'),
       name,
       createLinkInput(link, 'url', 'https://…', 'Adres linku', isHttpUrl, 'Podaj adres http lub https'),
       up, down, remove,

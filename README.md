@@ -64,7 +64,7 @@ A section changed in the panel, such as `links`, replaces the whole matching sec
 ]
 ```
 
-Only `http` and `https` addresses are allowed. The icon is optional: it can be an emoji or a path to a file in the repository, e.g. `icons/github.svg`. Without one, the first letter of the name is shown.
+Only `http` and `https` addresses are allowed. The icon is optional: it can be an emoji or a path to a file in the repository, e.g. `images/github.svg`. Without one, the first letter of the name is shown.
 
 A section containing an error is skipped entirely, and the page shows which field to fix.
 

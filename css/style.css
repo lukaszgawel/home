@@ -25,8 +25,8 @@ body {
   padding: 1.5rem 1.25rem;
   /* Podpis jest osobną warstwą, bo boki obrazka bywają przycinane */
   background:
-    url("../copyright.svg") right .75rem bottom .5rem no-repeat fixed,
-    var(--bg) url("../background-wide.png") center / cover no-repeat fixed;
+    url("../images/copyright.svg") right .75rem bottom .5rem no-repeat fixed,
+    var(--bg) url("../images/background.png") center / cover no-repeat fixed;
   color: var(--text);
   font: 1rem/1.5 system-ui, sans-serif;
 }
