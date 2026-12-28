@@ -71,10 +71,12 @@ main > section { min-width: 0; }
 }
 
 /* Nagłówek */
-.top-bar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; }
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 #clock { flex: 1 0 auto; }
 #open-settings {
-  margin-left: auto;
+  align-self: flex-start;
+  margin: -.375rem -.625rem 0 auto; /* bliżej rogu panelu */
+  padding: .5rem;
   border-color: transparent;
   background: none;
   font-size: 1.25rem;
@@ -255,7 +257,7 @@ main > section { min-width: 0; }
 .months {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  align-items: start;
+  grid-auto-rows: 1fr; /* karty równej wysokości mimo 4-6 tygodni w miesiącu */
   gap: 1rem;
 }
 .month-card {
